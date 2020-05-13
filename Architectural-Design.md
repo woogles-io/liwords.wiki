@@ -80,3 +80,18 @@ The web app (this repo) should interact with all the other modules. Here are som
 - Game is now over. Websocket should tell database to save the game. The best way to do this is to send a POST back to the webapp on an internal interface:
     - The web app saves the game history protobuf under a new Game ID, and adjusts the user W-L records and ratings
 
+## MVP
+
+We may not need more than one socket server or more than one app server if our concurrent user count is in the high hundreds / low thousands at most. At the very least, there's no need to prematurely optimize, but instead come up with a good enough architecture that we're not hamstrung when we do need to think about scalability.
+
+With only one socket server, there's no need for Redis, and socket message delivery logic can all be contained within the single socket server.
+
+If the web app is written in a different language (such as Python) then we do need a protobuf API (to talk to gcwgame) and very likely will be difficult to get away from a broker like Redis. So maybe we have to make the web app in Go.
+
+If we keep the web app in Go, we may be able to just import the gcwgame directly, so no need for server. The LRU caching logic can be done in the web app interface.
+
+Code should be as modular as possible - keep all the socket code in its own module so it can be broken out later if needed. Make the socket as dumb as possible.
+
+May want to break out the Aerolith authentication module into its own service so it can feed both these services. 
+
+
