@@ -72,7 +72,7 @@ The web app (this repo) should interact with all the other modules. Here are som
 - Websocket informs `gcwgame-iface` to start the game timer. It also publishes to Redis that the game with the given ID started, giving it the racks of the players. The socket will publish the racks of both players to the players along with the remaining time (the socket should take care to publish only one of the two racks to the appropriate players).
 
 ### A move is made
-- Player makes move via websocket. Websocket informs `gcwgame-iface` of the move, which publishes it to Redis. The subscribers to Redis (basically all the socket servers) pick it up and publish the move back to both players. It also publishes the new rack to everyone but the opponent.
+- Player makes move via websocket. Websocket informs `gcwgame-iface` of the move, and also publishes it to Redis. The subscribers to Redis (basically all the socket servers) pick it up and publish the move back to both players. It also publishes the new rack to everyone but the opponent.
 
 ### Game ends
 - It is complex to have a timer running on the backend for this. We will use backend logic to keep track of how much time is left on each player's clock at any given time, but when time expires, a backend signal will not be sent. Instead, the front end should tell the backend that time ran out (via websocket). The backend should confirm this with `gcwgame-iface` and send a time ran out response. 
