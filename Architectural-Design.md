@@ -64,10 +64,9 @@ The web app (this repo) should interact with all the other modules. Here are som
 - Player makes move via websocket. Websocket makes a Twirp  of the move, and also publishes it to Redis. The subscribers to Redis (basically all the socket servers) pick it up and publish the move back to both players. It also publishes the new rack to everyone but the opponent.
 
 ### Game ends
-- It is complex to have a timer running on the backend for this. We will use backend logic to keep track of how much time is left on each player's clock at any given time, but when time expires, a backend signal will not be sent. Instead, the front end should tell the backend that time ran out (via websocket). The backend should confirm this with `gcwgame-iface` and send a time ran out response. 
-- Another way the game can run out is someone runs out of tiles (or 6 zeroes happen). `gcwgame-iface` would detect this, and inform the socket code on its response. The socket code would then send a game over response to the realm via Redis, etc.
-- Game is now over. Websocket should tell database to save the game. The best way to do this is to send a POST back to the webapp on an internal interface:
-    - The web app saves the game history protobuf under a new Game ID, and adjusts the user W-L records and ratings
+- It is complex to have a timer running on the backend for this. We will use backend logic to keep track of how much time is left on each player's clock at any given time, but when time expires, a backend signal will not be sent. Instead, the front end should tell the backend that time ran out (via websocket). The backend should confirm this with macondo and send a time ran out response. 
+- Another way the game can end is if someone runs out of tiles (or 6 zeroes happen). `macondo` would detect this, thus liwords knows, and inform the socket code on its response. The socket code would then send a game over response to the realm via Redis, etc.
+- Game is now over. Database should save the game.
 
 ## MVP
 
