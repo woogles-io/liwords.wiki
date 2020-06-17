@@ -2,30 +2,9 @@ Some notes on architectural design.
 
 Services / repos:
 
-- `gcwgame` (does not exist yet)
-
-This should implement a generic crossword game. It should be stateless / side-effect free, but the Game object should be exportable. This library is meant to be imported by other libraries. It should consist of the game components of Macondo, such as: board, racks, dealing tiles, alphabet, bag, moves, game loading/saving (gcgio), history. Basically, implement the rules of a crossword game.
-
 - `macondo`
 
-Right now macondo encapsulates both the rules of the game + the AI. It should just be the AI. So extract out AI, movegen, endgame, gaddag + gaddagmaker, montecarlo, strategy, shell (as an interface). It should import `gcwgame`. Should very likely add a Twirp/pb interface.
-
-- `gcwgame-iface` (does not exist yet)
-
-This should be a thin wrapper around the `gcwgame` that adds a stateful interface to it. It should import the Game and provide a Twirp interface to it that saves games in memory in an LRU cache. 
-
-It should also handle a timer. The `gcwgame` doesn't have a timer itself as it just implements movement rules, tiles, the bag, etc. `gcwgame-iface` should implement a timer.
-
-i.e.
-```
-    game := new(gcwgame.Game)
-    lrucache.set(game.ID(), game)
-
-    ...
-    // then later
-    game := lrucache.get(game.ID())
-    // and if not found replay it from the history, etc.
-```
+Right now macondo encapsulates both the rules of the game + the AI. We can try splitting it up into just game rules and AI, but it seems to be more trouble than it's worth. Keep this repo as it is.
 
 - `liwords` (this repo!)
 
@@ -33,10 +12,10 @@ i.e.
     - macondo may also be inserted as an Emscripten module
     - webapp backend. Maybe this should be in Python as Go's web frameworks don't seem very full featured.
 
-- `liwords-ws` (websocket)
+- `liwords-socket` (websocket)
 
 A websocket server that just handles websocket communications. It should be as dumb as possible (i.e. only pass messages back and forth, handle presence, chat, but nothing about the actual game rules). Use Redis for scalability in the future. (So we can have more than one websocket server).
-The socket server will need to talk to the `gcwgame-iface` as well. We may just be able to include the interface since it will also be in Go!
+The socket server will need to talk to the liwords repo via an RPC API.
 
 --------
 
@@ -45,34 +24,44 @@ How does the web app work?
 The web app (this repo) should interact with all the other modules. Here are some use cases:
 
 ### Seek a game
-- Send a seek via a regular XHR
-- The webapp should publish the seek to Redis 
-- Socket server(s) should be subscribed to Redis. They would then broadcast the seek to their clients.
-- The front-ends would see the seek and display it in the lobby
-- Clicking on the seek again should cancel it (which would also publish to Redis, etc)
+- Send a seek via the WebSocket
+- liwords-socket receives it. Parse the seek appropriately. (Just the message type. Import the Protobuf messages from `liwords`)
+- Send the seek to liwords via a Redis publish (liwords-ipc channel)
+- liwords creates a SoughtGame and saves it into the SoughtGame Store.
+- liwords publishes the sought game details into the `lobby` channel on Redis PubSub
+- liwords-socket is subscribed to this channel. It gets the message, looks for all internal subscriptions, and sends it to all of them.
+- Note that liwords-socket should be as dumb as possible. It shouldn't really try to parse the message besides maybe the most basic validation, etc. It should send the message as is to all of its subscribers.
+- If you click the seek again to cancel it, this sends the CanceledEvent to `liwords` via protobuf, which then publishes the cancellation, etc.
+
+#### Details
+
+- `liwords` defines a `SoughtGame` or similar message in a protobuf file.
+- `liwords-socket` talks to `liwords` via the Redis  `liwords-ipc` channel. Maybe it uses protobuf.
+
 
 ### Match
-- Match someone via XHR
-- Publish to Redis
-- Socket server(s) all receive match; the correct one will forward the match to the correct client
+- Match someone via Websocket
+- Publish to Redis (see above)
+- Socket server(s) all receive match; the correct one will forward the match to the correct client via internal routing
 - Front-end displays a match request to the relevant user
+- 1-1 chatting with players works the same way
 
 ### Accept a match or a seek
-- User clicks on the accept match, or accept seek button (XHR)
-- Webapp creates a new game. It will use an RPC or similar call to `gcwgame-iface` to tell it to start a new game. The game will be loaded into the `gcwgame-iface` cache. A game ID will be returned back to the webapp. The game will have chosen a player to go first, as well as random racks for each player already.
-- Webapp publishes this game ID to Redis, and then tells the front end to rewrite the URL to the URL of a new game for the requesting player
-- Socket will tell the other player (the seeker) to rewrite the URL to the same game (or the socket could just tell both players, idk, might be easier).
-- Socket adds each player to the realm named after the game ID
+- User clicks on the accept match, or accept seek button (Websocket)
+- Socket parses it, sends IPC request to `liwords` (see above)
+- Webapp creates a new game. A game ID is created. The game will have chosen a player to go first, as well as random racks for each player already.
+- Webapp publishes this game ID to Redis, to channels owned by both users.
+- Socket therefore tells both players to redirect to new URL.
 - Game will start right away (or after a short delay)
 
 ### Game starts
 - See the above flow (Accept a match or a seek)
 - Socket immediately informs both players who starts
-- Front end should send a "start" signal via websocket (or maybe XHR) from the starting player
-- Websocket informs `gcwgame-iface` to start the game timer. It also publishes to Redis that the game with the given ID started, giving it the racks of the players. The socket will publish the racks of both players to the players along with the remaining time (the socket should take care to publish only one of the two racks to the appropriate players).
+- Front end should send a "start" signal via websocket from the starting player
+- IPC API -> liwords -> start the game timer. It also publishes to Redis that the game with the given ID started, giving it the racks of the players (GameHistory object). It publishes a scrubbed event (rack of each player and not the other) to the appropriate player channel, and the full event to the `gameID-channel`.
 
 ### A move is made
-- Player makes move via websocket. Websocket informs `gcwgame-iface` of the move, and also publishes it to Redis. The subscribers to Redis (basically all the socket servers) pick it up and publish the move back to both players. It also publishes the new rack to everyone but the opponent.
+- Player makes move via websocket. Websocket makes a Twirp  of the move, and also publishes it to Redis. The subscribers to Redis (basically all the socket servers) pick it up and publish the move back to both players. It also publishes the new rack to everyone but the opponent.
 
 ### Game ends
 - It is complex to have a timer running on the backend for this. We will use backend logic to keep track of how much time is left on each player's clock at any given time, but when time expires, a backend signal will not be sent. Instead, the front end should tell the backend that time ran out (via websocket). The backend should confirm this with `gcwgame-iface` and send a time ran out response. 
