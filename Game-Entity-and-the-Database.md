@@ -4,9 +4,9 @@ First of all, `entity.Game` has a lot of fields indicating game request, time ga
 
 One solution would be to save the game to the database after every modification. However, we also save to an in-memory cache, and then always load from an in-memory cache. The only way this will work properly is if requests for the same game go to the same API node.
 
-When a request comes in from the socket, all API nodes should look in their game memory caches, and only the one that has the game should respond back.
+When a request comes in from the socket, all API nodes should look in their game memory caches, and only the one that has the game should respond back. Otherwise, the caches in the different nodes would be potentially out of date, and re-syncing them would be costly.
 
-There should be some logic in case no node can find the game. Ideally, this situation would be extremely rare; it would indicate some error happened. The default state of the game just freezing on the browser (accepting no input) might have to happen; some sort of timeout would show an error to the user.
+There should be some logic in case no node can find the game. Ideally, this situation would be extremely rare; it would indicate some error happened. The default state of the game just freezing on the browser (accepting no input) might have to happen; some sort of timeout would then show an error to the user.
 
 ### Restarting
 
