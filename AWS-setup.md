@@ -6,6 +6,11 @@
 - Used similar init script to NATS server (See below)
 - `daemonize` must be set to `no` for this script to work
 
+**PGSQL:**
+- Instructions: https://dailyscrawl.com/how-to-install-postgresql-on-amazon-linux-2/
+- the pg dir: /var/lib/pgsql/data/pg_hba.conf etc
+
+
 **NATS server:**
 
 - Downloaded and unzipped to /usr/bin from Github
