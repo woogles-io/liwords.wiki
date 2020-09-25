@@ -1,6 +1,10 @@
 **Front-end:**
 - Set up a Cloudfront distribution; see `aws` folder
 
+**Redis:**
+- Basically followed the instructions here: https://redis.io/topics/quickstart to install, near the bottom, except for the init script.
+- Used similar init script to NATS server (See below)
+
 **NATS server:**
 
 - Downloaded and unzipped to /usr/bin from Github
