@@ -40,11 +40,17 @@ E = Eraser
 ```
 
 So, for example:
-Every command begins with a 0. 
+Every command begins with a 0. Let's say you want to draw some stuff during your game, while streaming.
 
-If you want to draw a blue line, you would first do 00 to enable drawing mode, then do 0B and then draw with your RIGHT mouse button. You can wipe the drawing with 0W, and you can turn off the drawing by pressing 00 again.
+1) After enabling stuff above, type in 00 in your board. This turns on the telestrator. You only have to type in 00 once, to turn it on! 
+
+2) If you want to draw a blue line, then do 0B and then draw with your RIGHT mouse button. You can wipe the drawing with 0W, and you can turn off the drawing by pressing 00 again.
 
 0U undoes your last line, 0E lets you erase with the right mouse button, etc.
+
+3) If you join a new game, you have to turn on the telestrator again by typing in 00.
+
+4) You only have to do the localStorage stuff above once per web browser. It'll remember that you turned it on when you come back to Woogles in the future. However if you cleared your browser data or can't get it to work for some reason try steps 1-3 above again.
 
 You can see an example video of the telestrator here: https://www.twitch.tv/wanderer15/clip/SlipperySmokyPlumberRlyTho?filter=clips&range=30d&sort=time
 
