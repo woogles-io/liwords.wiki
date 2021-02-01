@@ -14,6 +14,11 @@ We have a number of keyboard shortcuts, especially handy for blitz. They are as 
 - space=move arrow forward
 - backspace=delete and move arrow backward
 
+### Examiner shortcuts
+
+- Home/PgUp/PgDn/End to go to first/prev/next/last move
+- `?` (with shift) to analyze
+
 ## Telestrator
 
 You can draw on the Woogles board! For now, this feature is hidden. This is how you enable it.
