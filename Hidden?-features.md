@@ -19,6 +19,29 @@ We have a number of keyboard shortcuts, especially handy for blitz. They are as 
 - Home/PgUp/PgDn/End to go to first/prev/next/last move
 - `?` (with shift) to analyze
 
+## Simultaneous games
+
+While in a game, go to the main lobby on a new tab (middle-click the "Back to Lobby" link). On the PLAY tab, you'll find a button labeled "Resume your game with (opponent)".
+
+Click the "Ignore" link above this button. Now you can start more games simultaneously.
+
+However, please note that timers continue to run.
+
+It is recommended that you have all your games open in different tabs, and that you pay attention to the asterisk on the tab titles (denoting it's your turn) and/or whitelist the site for sounds. Note that sounds may not play until you click somewhere in each tab.
+
+<details>
+<summary>How to do tabbed browsing effectively?</summary>
+
+This is browser-specific. Try these to find out which keys your browser supports:
+
+- open a link in new tab: Cmd+click (Mac), Ctrl+click (Windows), or click the link with the middle mouse button
+- switch to next/previous tab: Ctrl+Tab/Ctrl+Shift+Tab, Ctrl+PgDn/Ctrl+PgUp, Cmd+Option+Right/Cmd+Option+Left, Cmd+Shift+}/Cmd+Shift+{
+- switch to specific tab: Cmd+1 to Cmd+8 (Mac), Ctrl+1 to Ctrl+8 (Windows)
+- switch to last tab: Cmd+9 (Mac), Ctrl+9 (Windows)
+- close current tab: Ctrl+w, Ctrl+F4, or click the tab title with the middle mouse button
+- reopen last closed tab: Ctrl+Shift+T (Windows), Cmd+Shift+T (Mac)
+</details>
+
 ## Telestrator
 
 You can draw on the Woogles board! For now, this feature is hidden. This is how you enable it.
