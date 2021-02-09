@@ -60,6 +60,16 @@ You can draw on the Woogles board! For now, this feature is hidden. This is how 
 0 = Toggle drawing on/off
 U = Undo
 W = Wipe
+
+F = Freehand mode
+L = Line mode
+A = Arrow mode
+Q = Quadrangle mode
+C = Circle mode
+
+S = Snap (does not affect freehand)
+D = Do not snap
+
 R = Red pen
 G = Green pen
 B = Blue pen
@@ -81,6 +91,10 @@ Every command begins with a 0. Let's say you want to draw some stuff during your
 4) You only have to do the localStorage stuff above once per web browser. It'll remember that you turned it on when you come back to Woogles in the future. However if you cleared your browser data or can't get it to work for some reason try steps 1-3 above again.
 
 You can see an example video of the telestrator here: https://www.twitch.tv/wanderer15/clip/SlipperySmokyPlumberRlyTho?filter=clips&range=30d&sort=time
+
+5) You can draw shapes too. This feature is experimental, check back here for updated shortcuts.
+- To draw lines, arrows, quadrangles (rectangles), and circles (ellipses), type 0L, 0A, 0Q, 0C. Then draw with your right mouse button. To switch back to freehand mode, type 0F.
+- Shapes snap to the board grid. If you want to draw the shapes anywhere, you can type 0D for do-not-snap, and 0S to reactivate snap.
 
 ## ECWL
 
