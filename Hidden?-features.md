@@ -16,8 +16,13 @@ We have a number of keyboard shortcuts, especially handy for blitz. They are as 
 
 ### Examiner shortcuts
 
-- Home/PgUp/PgDn/End to go to first/prev/next/last move
-- `?` (with shift) to analyze
+(Experimental. Some of these keys may be reassigned in future.)
+- first = `<` or Home
+- prev = `,` or PgUp
+- next = `.` or PgDn
+- last = `>` or End
+- analyze = `/` or `?`
+- done = Esc
 
 ## Simultaneous games
 
