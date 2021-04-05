@@ -110,3 +110,25 @@ If you want to play with an English Common Word Lexicon, do steps 1 and 2 above,
 You must also have all lexicons enabled (go to your profile and click on the slider at the top to enable all lexicons).
 
 Now you can play a very small dictionary of only common words. This dictionary is subject to change at any time as we experiment with it.
+
+## Blindfold Mode
+
+If you want to play with Blindfold Mode enabled, do steps 1 and 2 above, except your localStorage line looks like:
+
+```localStorage.setItem('enableBlindfoldMode', 'true')```
+
+Now, you can use Blindfold Mode. Focus on the board (click on it), then press ';'. This will denote the start of the blindfold command. To denote the end of a command, press the 'Return' key. After the 'Return' key is pressed, the command will be executed (if there is an action to perform) and read using Text-to-Speech (TTS). The available commands are:
+
+```
+<column_name><row_name> = Places the arrow in a vertical orientation at the given coordinates and says the coordinates with TTS
+<row_name><column_name> = Places the arrow in a horizontal orientation at the given coordinates and says the coordinates with TTS
+P = Says the play made two turns ago
+C = Says the play made one turn ago
+S = Says the current score for both players
+T = Says the current time for both players
+R = Says the player's rack
+B = Says the number of tiles remaining in the bag and then says the remaining tiles in the bag
+N = Enables/Disables [NATO Phonetic Alphabet Code Word](https://en.wikipedia.org/wiki/NATO_phonetic_alphabet) pronunciations for all spoken letters
+```
+
+Any invalid commands will result in TTS saying "invalid command". Blindfold Mode requires TTS capabilities to work, which might not work on certain browsers (such as Chromium).
