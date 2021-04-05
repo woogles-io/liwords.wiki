@@ -128,7 +128,7 @@ S = Says the current score for both players
 T = Says the current time for both players
 R = Says the player's rack
 B = Says the number of tiles remaining in the bag and then says the remaining tiles in the bag
-N = Enables/Disables [NATO Phonetic Alphabet Code Word](https://en.wikipedia.org/wiki/NATO_phonetic_alphabet) pronunciations for all spoken letters
+N = Enables/Disables NATO Phonetic Alphabet Code Word pronunciations for all spoken letters
 ```
 
 Any invalid commands will result in TTS saying "invalid command". Blindfold Mode requires TTS capabilities to work, which might not work on certain browsers (such as Chromium).
