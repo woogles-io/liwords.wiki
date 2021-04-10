@@ -122,13 +122,14 @@ Now, you can use Blindfold Mode. Focus on the board (click on it, though the boa
 ```
 <column_name><row_name> = Places the arrow in a vertical orientation at the given coordinates and says the coordinates
 <row_name><column_name> = Places the arrow in a horizontal orientation at the given coordinates and says the coordinates
-P = Says the play made two turns ago
+B = Says the number of unseen tiles and then says the unseen tiles
 C = Says the play made one turn ago
+N = Toggles NATO Phonetic Alphabet Code Word pronunciations for all spoken letters
+P = Says the play made two turns ago
+R = Says the player's rack
 S = Says the current score for both players
 T = Says the current time for both players
-R = Says the player's rack
-B = Says the number of tiles remaining in the bag and then says the remaining tiles in the bag
-N = Toggles NATO Phonetic Alphabet Code Word pronunciations for all spoken letters
+W = Says who's turn it is
 ```
 
 Any invalid commands will result in TTS saying "invalid command". Blindfold Mode requires TTS capabilities to work, which might not be functional on certain browsers (such as Chromium).
