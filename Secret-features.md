@@ -90,7 +90,7 @@ Every command begins with a 0. Let's say you want to draw some stuff during your
 
 3) If you join a new game, you have to turn on the telestrator again by typing in 00.
 
-4) You only have to do the localStorage stuff above once per web browser. It'll remember that you turned it on when you come back to Woogles in the future. However if you cleared your browser data or can't get it to work for some reason try steps 1-3 above again.
+4) You only have to enable the Telestrator once per web browser. It'll remember that you turned it on when you come back to Woogles in the future. However if you cleared your browser data or can't get it to work for some reason try steps 1-3 above again.
 
 You can see an example video of the telestrator here: https://www.twitch.tv/wanderer15/clip/SlipperySmokyPlumberRlyTho?filter=clips&range=30d&sort=time
 
