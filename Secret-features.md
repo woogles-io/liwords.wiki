@@ -56,7 +56,7 @@ You can draw on the Woogles board! For now, this feature is hidden. This is how 
 3) Refresh your Woogles page
 4) Now, you can use the telestrator:
 
-- Focus on the board (click on it), then press 0, then:
+- Focus on the board (click on it), then press 0 (zero), then:
 
 ```
 0 = Toggle drawing on/off
