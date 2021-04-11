@@ -51,11 +51,8 @@ This is browser-specific. Try these to find out which keys your browser supports
 
 You can draw on the Woogles board! For now, this feature is hidden. This is how you enable it.
 
-1) Open your developer console in your web browser. For both Chrome and Firefox, the keyboard shortcut for this is Command + Option + I. You can also find it somewhere in a menu, labeled something like Developer Tools.
-2) In the console that pops up, type in the following, and press Return:
-
-```localStorage.setItem('enableScreenDrawing', 'true')```
-
+1) Open your Settings (On the top right of your Woogles window, hover on your name and click the Settings option)
+2) Select the Secret features menu, and click on the switch labeled Telestrator to enable it.
 3) Refresh your Woogles page
 4) Now, you can use the telestrator:
 
@@ -103,11 +100,13 @@ You can see an example video of the telestrator here: https://www.twitch.tv/wand
 
 ## ECWL
 
-If you want to play with an English Common Word Lexicon, do steps 1 and 2 above, except your localStorage line looks like:
+If you want to play with an English Common Word Lexicon, run the following code in your Developer Tools menu.
 
-```localStorage.setItem('enableECWL', 'true')```
+```localStorage.setItem('enableECWL', 'true')``` 
 
-You must also have all lexicons enabled (go to your profile and click on the slider at the top to enable all lexicons).
+and then refresh Woogles.
+
+You must also have all lexicons enabled (go to Settings, select Preferences on the menu on the left, and click on the "Enable All Lexicons" slider).
 
 Now you can play a very small dictionary of only common words. This dictionary is subject to change at any time as we experiment with it.
 
