@@ -128,6 +128,7 @@ R = Says the player's rack
 S = Says the current score for both players
 T = Says the current time for both players
 W = Says whose turn it is
+L = Says all of the above commands
 ```
 
 Any invalid commands will result in TTS saying "invalid command". Blindfold Mode requires TTS capabilities to work, which might not be functional on certain browsers (such as Chromium).
