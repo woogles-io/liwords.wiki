@@ -113,9 +113,7 @@ Now you can play a very small dictionary of only common words. This dictionary i
 
 ## Blindfold Mode
 
-If you want to play with Blindfold Mode enabled, do steps 1 and 2 above, except your localStorage line looks like:
-
-```localStorage.setItem('enableBlindfoldMode', 'true')```
+If you want to play with Blindfold Mode enabled, go to Settings, then Secret Features, and enable Blindfold Mode.
 
 Now, you can use Blindfold Mode. Focus on the board (click on it, though the board should be in focus when the game starts), then press ';' (semicolon). This will denote the start of the blindfold command. To denote the end of a command, press the 'Return' key. After the 'Return' key is pressed, the command will be executed (if there is an action to perform) and read using Text-to-Speech (TTS). The available commands are:
 
