@@ -122,12 +122,15 @@ Now, you can use Blindfold Mode. Focus on the board (click on it, though the boa
 B = Says the number of unseen tiles and then says the unseen tiles
 B<letter> = Says the number of unseen <letter> tiles and then says the tile. For blanks, use the '.' character.
 C = Says the play made one turn ago
+E = Opens the exchange modal and says that it opened the exchange modal
 N = Toggles NATO Phonetic Alphabet Code Word pronunciations for all spoken letters
 P = Says the play made two turns ago
 R = Says the player's rack
 S = Says the current score for both players, spoken as "<your score> to <opponent score>" (your score is always spoken first).
 T = Says the current time for both players, spoken as "<your time> to <opponent time>" (your time is always spoken first).
 W = Says whose turn it is
+PASS = Passes your turn
+CHAL = Challenges your opponent's play
 L = Says all of the above commands
 ```
 
