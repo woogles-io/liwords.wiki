@@ -135,3 +135,13 @@ L = Says all of the above commands
 ```
 
 Any invalid commands will result in TTS saying "invalid command". Blindfold Mode requires TTS capabilities to work, which might not be functional on certain browsers (such as Chromium).
+
+## Word Smog
+
+Word Smog is our first OMGWords variant. You may notice that Word Smog and OMGWords are anagrams. The rules of Word Smog are the same as those of OMGWords as far as scoring is concerned; the only difference is that in Word Smog, all anagrams of valid words are valid plays. For example, since QAT is a valid play in OMGWords, the letter strings `AQT`, `TAQ`, `QTA`, `ATQ`, and `TQA` are all valid plays in Word Smog.
+
+This greatly increases your potential for scoring, and long words are very common. It is a great way to practice anagramming as well, and games can be very deeply strategic!
+
+You can enable Word Smog in the Secret Settings menu. This will give you a new "Variant" dropdown whenever you request a game.
+
+When you challenge a play in Word Smog, the challenge is automatically adjudicated by checking all the formed letter strings. For example, if you played `ATQ` and your opponent challenges, the challenge would automatically go in your favor. If you played `AQX` you would lose your turn, as there is no valid word in that letter string.
