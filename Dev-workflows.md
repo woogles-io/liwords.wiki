@@ -1,11 +1,11 @@
 As a developer of liwords, here are some notes to make developing easier.
 
-### Running the app for the first time
+## Running the app for the first time
 
 Follow the instructions in the liwords repo README -- see: https://github.com/domino14/liwords/#how-to-develop-locally
 
 
-### Creating a bot
+## Creating a bot
 
 If you clone the repo, run it locally, and register a user, you need to also create a bot user. Simply register another user (top right, register), then set their `internal_bot` flag to `true` in the database. You can use this one-liner:
 
@@ -16,7 +16,7 @@ docker-compose exec db psql -U postgres -d liwords  -c "update users set interna
 
 assuming the registered username for the bot is `mybot`. 
 
-### Creating a tournament
+## Creating a tournament
 
 Our tournament module is pretty complex. It may help a lot to read this user guide for how to use it (as a director):
 
@@ -39,5 +39,15 @@ Once you create it you can access it at your slug -- i.e. http://liwords.localho
 
 Click on Director Tools, and you can access the tools to add players, pairing systems, divisions, etc etc. The user guide above should help. You should also register a few local players so you can add them to the tournament.
 
+## Protobuf
 
+We have chosen to represent the inter-process communication (between the main API server and the socket server) as Protobuf. Even as we add a few more services they will all communicate through Protobuf, with NATS as the go-between. See https://github.com/domino14/liwords/discussions/889
+
+See the api/proto folder in the top directory to see the Protobuf files. The different "services" there are all, currently, part of the same executable. Each of those "services" has its own `rpc` entry. We use Twirp to create a protobuf XHR API between the web browser and the API server. 
+
+The api/proto/ipc folder contains the protobuf files for real-time communication between the different executables in our app (currently, the  socket server and API server).
+
+To recompile protobuf files run `docker-compose run --rm pb_compiler ./build-protobuf.sh` in the base directory. This will generate Go and JS/TS bindings, saved, respectively, in the `/rpc/api/proto` and `/liwords-ui/src/gen/` folders.
+
+You can edit the build-protobuf.sh script if you need to add extra pb files in the future.
  
