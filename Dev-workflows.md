@@ -75,3 +75,9 @@ Then, navigate to http://liwords.localhost/admin
 - Copy and paste these instructions into a terminal while you are in the `liwords` directory to generate puzzles. 100 puzzles should take under a minute on most decent computers.
 
 The instructions above will create 50 Equity puzzles. You can add more "buckets" or more different tags, but this should be good enough for testing.
+
+#### Example
+
+```
+docker-compose run --rm -w /opt/program/cmd/puzzlegen app go run . '{"botVsBot":true, "lexicon":"CSW21", "letterDistribution":"english", "gameConsiderationLimit":100, "gameCreationLimit":100, "request":{"buckets":[{"size":50, "includes":["EQUITY"]}]}}'
+```
