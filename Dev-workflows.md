@@ -69,9 +69,9 @@ Then, navigate to http://liwords.localhost/admin
 - Game Consideration limit is the number of games to consider for puzzles. Make it like 100.
 - Game Creation Limit is how many bot vs bot games to create. You can also make this 100.
 - Click Add Bucket
-- Set Size = 100, Includes = EQUITY
+- Set Size = 50, Includes = EQUITY
 - Click Submit
 - The submit will fail. This is because it's trying to access AWS ECS to run a puzzle creation task, and you don't have the right environment variables. However, it will also print out instructions in the `liwords_api` Docker container. These begin with `docker-compose run ...`
 - Copy and paste these instructions into a terminal while you are in the `liwords` directory to generate puzzles. 100 puzzles should take under a minute on most decent computers.
 
-The instructions above will create 100 Equity puzzles. You can add more "buckets" or more different tags, but this should be good enough for testing.
+The instructions above will create 50 Equity puzzles. You can add more "buckets" or more different tags, but this should be good enough for testing.
