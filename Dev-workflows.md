@@ -51,3 +51,27 @@ To recompile protobuf files run `docker-compose run --rm pb_compiler ./build-pro
 
 You can edit the build-protobuf.sh script if you need to add extra pb files in the future.
  
+## Creating puzzles
+
+Once you have a local environment set up, make your main user an admin:
+
+`docker-compose exec db psql -U postgres liwords -c "UPDATE users SET is_admin='t' WHERE username = '$1';"`
+
+replacing `$1` with `your-username`
+
+Then, navigate to http://liwords.localhost/admin
+
+- Click on Puzzle Generator
+- Enter the key `perplexemes` as the Secret Key
+- Select the Bot vs Bot switch (unless you have enough games locally that you think you can create puzzles from these)
+- Select your dictionary and letter distribution. Note that these have to match (CSW/NWL is English, FRA20 is French, etc). This is not automatically done yet.
+- Leave SQL Offset blank
+- Game Consideration limit is the number of games to consider for puzzles. Make it like 100.
+- Game Creation Limit is how many bot vs bot games to create. You can also make this 100.
+- Click Add Bucket
+- Set Size = 100, Includes = EQUITY
+- Click Submit
+- The submit will fail. This is because it's trying to access AWS ECS to run a puzzle creation task, and you don't have the right environment variables. However, it will also print out instructions in the `liwords_api` Docker container. These begin with `docker-compose run ...`
+- Copy and paste these instructions into a terminal while you are in the `liwords` directory to generate puzzles. 100 puzzles should take under a minute on most decent computers.
+
+The instructions above will create 100 Equity puzzles. You can add more "buckets" or more different tags, but this should be good enough for testing.
