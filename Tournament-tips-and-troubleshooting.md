@@ -1,4 +1,32 @@
-Our tournament system can have a number of failure modes. It should always be recoverable, but some failure modes are easier to trigger than others.
+## How to best use our tournament mode to minimize issues
+
+Please read this document carefully:
+
+https://docs.google.com/document/d/1dBci_p-0wwmgmLgpReq3056p_op2wYL7BCV0Nfi00xA/edit
+
+
+### Can I use clubhouse mode?
+
+It's very important that you understand the basics of tournament mode if you want to run a successful tournament! If this is too complex for you, you can still run a small tournament using our "clubhouse" mode. A "clubhouse" tournament is run in a tournament room but you do the pairings yourself using whatever system you want, and then announce the pairings in the chat after every round. You can collect people's scores from the "RECENT GAMES" tab, and then continue with your pairings. It involves a bunch more manual work, though.
+
+### It's ok, I want to use tournament mode
+
+Make sure you understand the above document! Then, set up your tournament as you see fit. Here are some recommended settings:
+
+- Set your "Suspended game result" to a Forfeit Loss (-50). You can do this with the `Set tournament controls` button. Other settings may make more sense for events such as club sessions.
+- Your first round should probably be paired randomly. Or, you can use "Fontes" pairings for your first 3 or 5 rounds if you have some big divisions. For the latter, it would be good if the ratings you enter for your players are correlated to their skill levels, though.
+- Every other round except for the last couple could be paired Swiss, with `1 1 1` for the three numbers that it asks you for. These numbers should be good enough for most cases.
+- Enter all your players with whatever ratings you want to give them. These numbers don't really matter, except for Fontes pairings seeding. 
+
+- Contact all of your players via whatever mechanism you want (email, Whatsapp, etc). Make sure to tell them to be in your tournament room 15 minutes ahead of time. As you see them come in make a note of who's still not there (we will add a check-in button at some point).
+- With a few minutes to go tell them you will start without them if they don't show up. Start removing players who didn't show. You can always re-add them if they get back in time, or maybe after the first round.
+- Start the tournament. Everyone should start their games. If players don't start their games, and it turns out some people just didn't show up or left the room, and they don't get back in time (give them a few minutes), assign their opponents a Bye and assign them a Forfeit loss. Try to contact the missing player and tell them they'll be removed if they don't show up for the next round.
+- Once the first round is complete, you should have a good idea of who didn't show up at all. You should consider removing them from the tournament. Do this _before_ opening the next round. Before opening any round, you should always try to make sure your players are there first. This is typically not an issue except for the first game of each session (if running a multi-day tournament). Remove any players not there or give them a forfeit loss if you have good reason to believe they'll show up later in the day.
+- Continue until the end of the tournament. Try to open rounds on time.
+
+## Troubleshooting
+
+Woogles' tournament mode is powerful and has many features. We believe it is well designed, but it can be easy to run into failure modes that seem difficult to get out of. However, tournaments should always be recoverable! Still, we will want to show better error messages in some situations.
 
 The most common failure modes come around when trying to open a new round. If you cannot open the next round, it should be always because of one of two reasons:
 
