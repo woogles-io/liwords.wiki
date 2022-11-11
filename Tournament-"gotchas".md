@@ -27,7 +27,6 @@ In the above image, `mina` has been removed from the tournament. She has a resul
 ![image](https://user-images.githubusercontent.com/585318/201256495-5086611f-b524-4fa5-be12-7e84eb5b7ba5.png)
 
 In the above image, `mina` has been removed from the tournament, and has a Forfeit result. The next round will open fine, after `cesar` and `cesitar` finish their game. `corny` also has a Bye result.
-![image](https://user-images.githubusercontent.com/585318/201257144-dc2c39c6-10d7-4b5d-a860-f6c61ae18138.png)
 
 ![image](https://user-images.githubusercontent.com/585318/201256872-c96d9eb5-8d26-4e19-92cb-e006c0aa6a53.png)
 
