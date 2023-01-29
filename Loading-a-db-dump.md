@@ -1,0 +1,12 @@
+We can load a db dump into our local environment.
+
+- Change the `DB_NAME` under `app` in `docker-compose.yml` to something else, i.e. `liwords_backup`
+- dump your data in your other system with `pg_dump`
+- Add a volume to `docker-compose.yml` under `db` (you can uncomment and change the one there)
+    - for example, ` - $HOME/data:/opt/data`
+- `docker-compose up db`
+- `docker-compose exec db sh`
+    - `psql -U postgres`
+    - `create database liwords_backup;`
+    - exit db shell
+- `cd /opt/data && psql -U postgres -f liwords-bak.sql`
