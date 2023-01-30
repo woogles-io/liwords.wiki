@@ -10,4 +10,4 @@ We can load a db dump into our local environment.
     - `psql -U postgres`
     - `create database liwords_backup;`
     - exit db shell
-- `cd /opt/data && psql -U postgres -f liwords-bak.sql`
+- `cd /opt/data && psql -U postgres -d liwords_prod -f liwords-bak.sql`
