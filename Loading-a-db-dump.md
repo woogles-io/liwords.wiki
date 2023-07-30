@@ -8,6 +8,7 @@ We can load a db dump into our local environment.
 - `docker-compose up db`
 - `docker-compose exec db sh`
     - `psql -U postgres`
+    - if you already have this database you can do `drop database liwords_backup;`
     - `create database liwords_backup;`
     - exit db shell
 - `cd /opt/data && psql -U postgres -d liwords_backup -f liwords-bak.sql`
