@@ -10,4 +10,4 @@ The communication flow between the Macondo bot and liwords is a little tricky. I
 
 4) liwords listens on `bot.publish_event.{gameID}` channel. It calls `goHandleBotMove` which spawns a goroutine that handles the incoming bot move. It plays the move in the game like normal (using gameplay.PlayMove) function. Then it acknowledges the NATS message by sending an empty reply.
 
-5) If after multiple tries liwords has not responded, bot will log bot-move-failed and it will not try again.
+5) If after multiple tries liwords has not responded, bot will log bot-move-failed and it will not try again. The default max tries is 10 and there is an exponential delay, so this should only go wrong if `liwords` goes down for several minutes.
