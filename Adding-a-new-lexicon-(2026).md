@@ -1,6 +1,24 @@
+Two approaches:
+
+### Adding brand new lexicon (this letter distribution has not been seen before)
+
+See:
+
+https://github.com/woogles-io/liwords/pull/1952
+
+and 
+
+https://github.com/woogles-io/liwords/pull/1955
+
+Note this is complex.
+
+### Updating an existing lexicon to a new version
+
 - Check the PR for adding CSW24: https://github.com/woogles-io/liwords/pull/1381/files
 
-Copy all lexicon files to woogles-wg and into the EFS data volume. This volume has been mounted into the `/mnt/efs` directory in the `woogles-wg` machine.
+## Then, for both cases:
+
+Copy all lexicon files (and letterdistribution / definitions / etc if applicable) to woogles-wg and into the EFS data volume. This volume has been mounted into the `/mnt/efs` directory in the `woogles-wg` machine.
 
 Mounting for reboot:
 ```
